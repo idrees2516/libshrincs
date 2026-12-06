@@ -41,6 +41,7 @@ include/shrincs.h        the public C interface
 src/                     the C library and its internal headers
 test/                    C tests, vectors and ctgrind
 test/spec/               reference generator and kernel specification checks
+fpga/                    the FPGA verification lanes and their simulation benches
 proof/spec.v             the literal WOTS+C specification
 proof/sha256.v           the FIPS 180-4 definition and word codecs
 proof/contracts.v        the public C contracts and shared CompSpecs

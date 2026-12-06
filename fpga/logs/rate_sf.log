@@ -1,11 +1,11 @@
 TB_RATE: 264 stateful lanes, records/sf_d1.hex, 40 rounds
 RATE: 264 lanes of the stateful kind at 208333333 Hz
-RATE: 17527 clocks per round, 17527 clocks per verification per lane
-RATE: 256 compressions per verification, so at least 16896 clocks each
-RATE: 10560 verifications over 40 rounds: 3138016 per second
-RATE: PASS: at least 3,000,000 verifications per second
+RATE: 9997 clocks per round, 9997 clocks per verification per lane
+RATE: 256 compressions per verification, so at least 8448 clocks each
+RATE: 10560 verifications over 40 rounds: 5501650 per second
+RATE: PASS: at least 5,000,000 verifications per second
 TB_RATE PASS: 43 checks, 0 errors
-- sim/tb_rate.v:199: Verilog $finish
+- sim/tb_rate.v:219: Verilog $finish
 - S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
-- Verilator: $finish at 4ms; walltime 42.780 s; speed 85.428 us/s
-- Verilator: cpu 42.778 s on 1 threads; allocated 12 MB
+- Verilator: $finish at 2ms; walltime 198.220 s; speed 10.780 us/s
+- Verilator: cpu 198.187 s on 1 threads; allocated 16 MB

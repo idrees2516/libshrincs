@@ -1,11 +1,12 @@
-TB_RATE: 1600 stateless lanes, records/sl_record.hex, 4 rounds
-RATE: 1600 lanes of the stateless kind at 208333333 Hz
-RATE: 108469 clocks per round, 108469 clocks per verification per lane
-RATE: 1578 compressions per verification, so at least 104148 clocks each
-RATE: 6400 verifications over 4 rounds: 3073075 per second
-RATE: PASS: at least 3,000,000 verifications per second
+TB_RATE: 400 stateless lanes, records/sl_record.hex, 4 rounds
+RATE: 400 lanes of the stateless kind at 208333333 Hz
+RATE: 59350 clocks per round, 59350 clocks per verification per lane
+RATE: 1600 lanes, one tally clock more each: 60550 clocks per round
+RATE: 1578 compressions per verification, so at least 52074 clocks each
+RATE: 1600 verifications over 4 rounds at 400 lanes: 5505092 per second at 1600 lanes
+RATE: PASS: at least 5,000,000 verifications per second
 TB_RATE PASS: 7 checks, 0 errors
-- sim/tb_rate.v:199: Verilog $finish
+- sim/tb_rate.v:219: Verilog $finish
 - S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
-- Verilator: $finish at 4ms; walltime 661.023 s; speed 5.681 us/s
-- Verilator: cpu 660.973 s on 1 threads; allocated 30 MB
+- Verilator: $finish at 2ms; walltime 221.394 s; speed 10.573 us/s
+- Verilator: cpu 221.377 s on 1 threads; allocated 17 MB

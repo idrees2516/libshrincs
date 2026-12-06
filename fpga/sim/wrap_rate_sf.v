@@ -1,5 +1,5 @@
 // wrap_rate_sf.v -- the rate bench for the stateful lanes: enough of them
-// to pass three million verifications a second at the bench's clock.
+// to pass five million verifications a second at the bench's clock.
 `timescale 1ns/1ps
 module wrap_rate_sf;
     `include "tb_consts_sf.vh"
