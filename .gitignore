@@ -21,3 +21,9 @@ docs/
 proof/audit/*.out
 proof/audit/*.found
 proof/audit/*.names
+
+# the Ethereum test harness's dependencies
+contracts/js/node_modules/
+
+# the zkvm python cache
+__pycache__/

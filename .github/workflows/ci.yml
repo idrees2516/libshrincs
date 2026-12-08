@@ -1,0 +1,168 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lint:
+    name: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: install verilator
+        run: sudo apt-get update && sudo apt-get install -y verilator
+      - name: lint the rtl
+        # TIMESCALEMOD: the rtl files carry no timescale by design (they are
+        # synthesis sources); the benches set one for simulation.
+        # UNUSEDSIGNAL/UNUSEDPARAM/PROCASSINIT: bench-only conveniences the
+        # design has always had (top-level probe wires, integer indices).
+        run: |
+          cd fpga && verilator --lint-only -Wall \
+            -Wno-TIMESCALEMOD -Wno-UNUSEDSIGNAL -Wno-UNUSEDPARAM -Wno-PROCASSINIT \
+            -Isim rtl/*.v
+
+  c-tests:
+    name: c library and tests (gcc, sanitizers)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: build the archive and the test binary
+        # The same shape as test/dune: the library as an archive, the test
+        # sources linked against it (test/wots/wots.c includes src/wots.c
+        # to reach its static functions, so src/wots.c is never compiled
+        # into the test link directly).
+        run: |
+          mkdir -p build/obj build/gcc build/asan
+          for f in src/*.c; do
+            gcc -std=c99 -Wall -Wextra -Wpedantic -Werror -O2 \
+              -Isrc -Iinclude -c "$f" -o "build/obj/$(basename "$f" .c).o"
+          done
+          ar rcs build/gcc/libshrincs.a build/obj/*.o
+          gcc -std=c99 -Wall -Wextra -Wpedantic -Werror -O2 \
+            -Isrc -Iinclude -Itest -D_DEFAULT_SOURCE=1 \
+            -o build/gcc/runner test/runner.c test/common.c \
+              test/sha256/sha256.c test/wots/wots.c build/gcc/libshrincs.a
+      - name: run the tests (NIST CAVS + WOTS+C vectors + tamper checks)
+        run: build/gcc/runner
+      - name: run the tests under address and undefined behavior sanitizers
+        run: |
+          for f in src/*.c; do
+            gcc -std=c99 -Wall -Wextra -Wpedantic -Werror -O1 -g \
+              -fsanitize=address,undefined \
+              -Isrc -Iinclude -c "$f" -o "build/asan/$(basename "$f" .c).o"
+          done
+          ar rcs build/asan/libshrincs.a build/asan/*.o
+          gcc -std=c99 -Wall -Wextra -Wpedantic -Werror -O1 -g \
+            -fsanitize=address,undefined \
+            -Isrc -Iinclude -Itest -D_DEFAULT_SOURCE=1 \
+            -o build/asan/runner test/runner.c test/common.c \
+              test/sha256/sha256.c test/wots/wots.c build/asan/libshrincs.a
+          build/asan/runner
+
+  fpga-fast:
+    name: fpga stateful lanes (records, correctness, fuzz)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: install simulators
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+      - name: make the records and the ROM
+        run: python3 fpga/py/make_records.py
+        working-directory: fpga
+      - name: stateful lanes, correctness, 2 and 4 slots (Icarus)
+        run: |
+          mkdir -p build logs
+          iverilog -g2012 -Isim -o build/tb_sf.vvp sim/tb_sf.v rtl/*.v
+          vvp build/tb_sf.vvp | tee logs/tb_sf.log
+          iverilog -g2012 -Isim -o build/tb_sf4.vvp sim/tb_sf.v sim/tb_sf4.v rtl/*.v
+          vvp build/tb_sf4.vvp | tee logs/tb_sf4.log
+          grep -q "TB_SF PASS" logs/tb_sf.log
+          grep -q "TB_SF PASS" logs/tb_sf4.log
+        working-directory: fpga
+      - name: randomized equivalence against the Python model
+        run: python3 py/fuzz_equiv.py --cases 8 --nslot 2 4 --stateful-only
+        working-directory: fpga
+
+  ethereum:
+    name: ethereum contract (compile, EVM, gas)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: compile and run the vectors on a real EVM
+        run: |
+          cd contracts/js
+          npm install --no-audit --no-fund
+          node verify.test.mjs
+      - name: regenerate the vectors from the model
+        run: |
+          python3 contracts/gen_vectors.py
+          git diff --exit-code contracts/test/vectors.json
+
+  zkvm:
+    name: hash-based zkvm (AIR, STARK, demo)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: the field and transform tests
+        run: |
+          cd zkvm
+          python3 - << 'EOF'
+          import numpy as np
+          import field as F
+          rng = np.random.default_rng(7)
+          a = rng.integers(0, F.P, 5000, dtype=np.uint64)
+          b = rng.integers(0, F.P, 5000, dtype=np.uint64)
+          assert all((int(x) * int(y)) % F.P == int(z) for x, y, z in zip(a, b, F.mul(a, b)))
+          M = rng.integers(0, F.P, (64, 128), dtype=np.uint64)
+          C = F.ntt(M, inverse=True)
+          assert np.array_equal(F.ntt(C), M)
+          print("field OK")
+          EOF
+      - name: the end-to-end proof demo
+        run: python3 zkvm/demo.py
+
+  fpga-full:
+    name: fpga stateless lanes and rate benches
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    # The long half: the stateless correctness benches (about ten minutes
+    # under Icarus each), every rate bench (Verilator), and the stateless
+    # half of the equivalence fuzz.  Runs on pushes to main and on demand.
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    steps:
+      - uses: actions/checkout@v4
+      - name: install simulators
+        run: sudo apt-get update && sudo apt-get install -y iverilog verilator
+      - name: make the records and the ROM
+        run: python3 fpga/py/make_records.py
+        working-directory: fpga
+      - name: every bench
+        run: ./run_benches_upper.sh
+        working-directory: fpga
+        env:
+          VERILATOR: verilator
+          IVERILOG: iverilog
+          VVP: vvp
+      - name: stateless equivalence fuzz
+        run: |
+          python3 py/fuzz_equiv.py --cases 8 --nslot 2 4 \
+            --seed 20261208 | tee logs/fuzz_stateless.log
+          grep -q "FUZZ PASS" logs/fuzz_stateless.log
+        working-directory: fpga
+      - name: every log ends in PASS
+        run: |
+          for f in logs/tb_sl.log logs/tb_sl4.log logs/rate_sf.log \
+                   logs/rate_sf_ub.log logs/rate_sf4.log logs/rate_sf8.log \
+                   logs/rate_sl.log logs/rate_sl4.log; do
+            grep -q "PASS" "$f" || { echo "$f: no PASS"; exit 1; }
+          done
+        working-directory: fpga

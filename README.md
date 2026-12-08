@@ -42,6 +42,8 @@ src/                     the C library and its internal headers
 test/                    C tests, vectors and ctgrind
 test/spec/               reference generator and kernel specification checks
 fpga/                    the FPGA verification lanes and their simulation benches
+contracts/               the stateful signature verified on Ethereum (Solidity)
+zkvm/                    the hash-based zkVM: the SHA-256 AIR and a working STARK
 proof/spec.v             the literal WOTS+C specification
 proof/sha256.v           the FIPS 180-4 definition and word codecs
 proof/contracts.v        the public C contracts and shared CompSpecs
@@ -56,6 +58,21 @@ proof/STYLE.md           the proof style guide
 ```
 
 Start with [proof/README.md](proof/README.md) for the experiment details and proof structure.
+
+## The extensions
+
+[contracts/](contracts/) verifies the stateful signature on Ethereum,
+with the SHA-256 precompile doing every hash and the lanes' own
+algorithm; `contracts/js/verify.test.mjs` runs the model's test vectors
+against the compiled contract on a real EVM and measures the gas.
+[zkvm/](zkvm/) is the design and a working miniature of the hash-based
+zkVM around the lanes: an AIR for the SHA-256 round function, FRI over
+SHA-256 commitments, and a prover/verifier that prove one compression
+end to end.  [fpga/PROOF.md](fpga/PROOF.md) states how the RTL's
+correctness is checked and how it connects to the proofs above: the C
+is machine-checked against the specification, the lanes are equivalent
+to the Python model by randomized testing at every slot count, and the
+scheduling argument is written out.
 
 ## License
 
