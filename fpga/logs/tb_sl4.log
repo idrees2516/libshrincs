@@ -1,0 +1,39 @@
+WARNING: sim/tb_sl.v:178: $readmemh(records/sl_record.hex): Not enough words in the file for the requested range [0:2047].
+TB_SL: 4 stateless lanes, the built-in record
+[172735000]   ok ROM round 1: accepted
+[345238000]   ok ROM round 2: accepted
+[517740000]   ok ROM round 3: accepted
+[686398000]   ok ROM round 4: one bit flipped, refused
+[858900000]   ok ROM round 5: accepted
+[858900000] load: the same record by the host, expect accept (1464 words, expect 1)
+[2113942000]   ok record changed over, generation 1
+[2286444000]   ok host record round 1: accepted
+[2458946000]   ok host record round 2: accepted
+[2458946000] load: a forgery, expect accept (1464 words, expect 1)
+[3713988000]   ok record changed over, generation 2
+[3882646000]   ok forgery: refused, all unexpected
+[3882646000] load: the same forgery, expect refuse (1464 words, expect 0)
+[5137687000]   ok record changed over, generation 3
+[5306345000]   ok forgery: refused, nothing unexpected
+[5306345000] load: one word short, expect malformed (1463 words, expect 2)
+[6561382000]   ok record changed over, generation 4
+[6568481000]   ok short: every lane calls it malformed
+[6568481000] load: as long as the lane's memory, expect malformed (2048 words, expect 2)
+[7826326000]   ok record changed over, generation 5
+[7836233000]   ok overlong: every lane calls it malformed
+[7836233000] load: the valid record again (1464 words, expect 1)
+[9091274000]   ok record changed over, generation 6
+[9263777000]   ok round published before the change
+[9436284000]   ok one lane made to differ: it alone refuses
+[9608786000]   ok round published before the change
+[9781294000]   ok one lane made to differ: it alone refuses
+[9953796000]   ok round published before the change
+[10126303000]   ok one lane made to differ: it alone refuses
+[10298806000]   ok round published before the change
+[10471313000]   ok one lane made to differ: it alone refuses
+[10643815000]   ok round published before the change
+[10816322000]   ok no lane made to differ: nothing unexpected
+[10988825000]   ok round published before the change
+[11161332000]   ok ROM: accepted again
+TB_SL PASS: 29 checks, 0 errors
+sim/tb_sl.v:265: $finish called at 11161332000 (1ps)

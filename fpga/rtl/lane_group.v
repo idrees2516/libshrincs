@@ -49,6 +49,7 @@ module lane_group #(
     parameter LANES        = 1,
     parameter GROUP        = 8,         // lanes per branch of the distribution tree
     parameter STATELESS    = 0,
+    parameter NSLOT        = 2,         // SHA-256 slots in each lane
     parameter AW           = 11,        // lane record memory, 2**AW words
     parameter CORRUPT_WORD = 33
 ) (
@@ -188,12 +189,12 @@ module lane_group #(
                     l_ready[LO + gi] <= s_ready[LO + gi];
                 end
                 if (STATELESS != 0) begin : sl
-                    sl_lane #(.AW(AW)) u_lane (
+                    sl_lane #(.AW(AW), .NSLOT(NSLOT)) u_lane (
                         .clk(clk), .rst(l_rst),
                         .s_valid(l_valid), .s_ready(s_ready[LO + gi]), .s_data(l_data), .s_last(l_last),
                         .v_valid(v_valid[LO + gi]), .v_code(v_code[2*(LO + gi) +: 2]));
                 end else begin : sf
-                    sf_lane #(.AW(AW)) u_lane (
+                    sf_lane #(.AW(AW), .NSLOT(NSLOT)) u_lane (
                         .clk(clk), .rst(l_rst),
                         .s_valid(l_valid), .s_ready(s_ready[LO + gi]), .s_data(l_data), .s_last(l_last),
                         .v_valid(v_valid[LO + gi]), .v_code(v_code[2*(LO + gi) +: 2]));

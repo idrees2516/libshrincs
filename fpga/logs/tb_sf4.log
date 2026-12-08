@@ -1,0 +1,82 @@
+TB_SF: 4 stateful lanes, the built-in depth-1 record
+[27430000]   ok ROM round 1: accepted
+[54626000]   ok ROM round 2: accepted
+[81823000]   ok ROM round 3: accepted
+[109020000]   ok ROM round 4: one bit flipped, refused
+[136217000]   ok ROM round 5: accepted
+WARNING: sim/tb_sf.v:107: $readmemh(records/sf_d5.hex): Not enough words in the file for the requested range [0:2047].
+[136217000] load: a signature at depth 5 (176 words, expect 1)
+[425076000]   ok record changed over, generation 1
+[453127000]   ok depth 5: accepted
+[453127000]   depth 5: 5844 clocks per round, 260 compressions per lane
+WARNING: sim/tb_sf.v:108: $readmemh(records/sf_d9.hex): Not enough words in the file for the requested range [0:2047].
+[453127000] load: a signature at depth 9 (192 words, expect 1)
+[742063000]   ok record changed over, generation 2
+[771574000]   ok depth 9: accepted
+[771574000]   depth 9: 6148 clocks per round, 264 compressions per lane
+WARNING: sim/tb_sf.v:109: $readmemh(records/sf_d25.hex): Not enough words in the file for the requested range [0:2047].
+[771574000] load: a signature at depth 25 (256 words, expect 1)
+[1060817000]   ok record changed over, generation 3
+[1095684000]   ok depth 25: accepted
+[1095684000]   depth 25: 7264 clocks per round, 280 compressions per lane
+WARNING: sim/tb_sf.v:110: $readmemh(records/sf_d26.hex): Not enough words in the file for the requested range [0:2047].
+[1095684000] load: a signature at depth 26 (260 words, expect 1)
+[1384946000]   ok record changed over, generation 4
+[1420567000]   ok depth 26: accepted
+[1420567000]   depth 26: 7421 clocks per round, 281 compressions per lane
+WARNING: sim/tb_sf.v:111: $readmemh(records/sf_d64.hex): Not enough words in the file for the requested range [0:2047].
+[1420567000] load: a signature at depth 64 (412 words, expect 1)
+[1710559000]   ok record changed over, generation 5
+[1760105000]   ok depth 64: accepted
+[1760105000]   depth 64: 10322 clocks per round, 319 compressions per lane
+WARNING: sim/tb_sf.v:112: $readmemh(records/sf_d128.hex): Not enough words in the file for the requested range [0:2047].
+[1760105000] load: a signature at depth 128 (668 words, expect 1)
+[2051326000]   ok record changed over, generation 6
+[2121665000]   ok depth 128: accepted
+[2121665000]   depth 128: 14654 clocks per round, 383 compressions per lane
+WARNING: sim/tb_sf.v:113: $readmemh(records/sf_d255.hex): Not enough words in the file for the requested range [0:2047].
+[2121665000] load: a signature at depth 255 (1176 words, expect 1)
+[2415324000]   ok record changed over, generation 7
+[2529257000]   ok depth 255: accepted
+[2529257000]   depth 255: 23736 clocks per round, 510 compressions per lane
+WARNING: sim/tb_sf.v:106: $readmemh(records/sf_d1.hex): Not enough words in the file for the requested range [0:2047].
+[2529257000] load: a forged record (one bit of a chain value), expect accept (160 words, expect 1)
+[2818039000]   ok record changed over, generation 8
+[2845236000]   ok forgery: refused, all unexpected
+WARNING: sim/tb_sf.v:114: $readmemh(records/sf_ctr.hex): Not enough words in the file for the requested range [0:2047].
+[2845236000] load: a record with the grinding counter off by one, expect accept (176 words, expect 1)
+[3134095000]   ok record changed over, generation 9
+[3137071000]   ok wrong counter: refused at once, all unexpected
+WARNING: sim/tb_sf.v:115: $readmemh(records/sf_oor.hex): Not enough words in the file for the requested range [0:2047].
+[3137071000] load: every hash right, leaf index out of range, expect accept (168 words, expect 1)
+[3425892000]   ok record changed over, generation 10
+[3453967000]   ok out of range: refused, all unexpected
+WARNING: sim/tb_sf.v:107: $readmemh(records/sf_d5.hex): Not enough words in the file for the requested range [0:2047].
+[3453967000] load: one path node short, expect malformed (172 words, expect 2)
+[3742807000]   ok record changed over, generation 11
+[3743710000]   ok short: every lane calls it malformed
+WARNING: sim/tb_sf.v:106: $readmemh(records/sf_d1.hex): Not enough words in the file for the requested range [0:2047].
+[3743710000] load: a leaf height of 255, expect malformed (160 words, expect 2)
+[4032492000]   ok record changed over, generation 12
+[4033337000]   ok height 255: every lane calls it malformed
+WARNING: sim/tb_sf.v:113: $readmemh(records/sf_d255.hex): Not enough words in the file for the requested range [0:2047].
+[4033337000] load: one path node too many, expect malformed (1180 words, expect 2)
+[4327015000]   ok record changed over, generation 13
+[4332756000]   ok overlong: every lane calls it malformed
+WARNING: sim/tb_sf.v:106: $readmemh(records/sf_d1.hex): Not enough words in the file for the requested range [0:2047].
+[4332756000] load: the built-in record by the host, expect accept (160 words, expect 1)
+[4621538000]   ok record changed over, generation 14
+[4648735000]   ok round published before the change
+[4675937000]   ok one lane made to differ: it alone refuses
+[4703134000]   ok round published before the change
+[4730335000]   ok one lane made to differ: it alone refuses
+[4757532000]   ok round published before the change
+[4784734000]   ok one lane made to differ: it alone refuses
+[4811930000]   ok round published before the change
+[4839132000]   ok one lane made to differ: it alone refuses
+[4866329000]   ok round published before the change
+[4893530000]   ok no lane made to differ: nothing unexpected
+[4920727000]   ok round published before the change
+[4947929000]   ok ROM: accepted again
+TB_SF PASS: 44 checks, 0 errors
+sim/tb_sf.v:321: $finish called at 4947928800 (1ps)

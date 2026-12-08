@@ -1,0 +1,217 @@
+== stateful lanes, 2 slots, 24 cases ==
+TB_FUZZ: 2 stateful lanes, 2 slots, 24 cases
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_0.hex): Not enough words in the file for the requested range [0:2047].
+CASE 0: pass=2 rej=0 mal=0 bad=0 sum=febbebe7
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_1.hex): Not enough words in the file for the requested range [0:2047].
+CASE 1: pass=0 rej=2 mal=0 bad=0 sum=052bf23a
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_2.hex): Not enough words in the file for the requested range [0:2047].
+CASE 2: pass=2 rej=0 mal=0 bad=0 sum=e7a47158
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_3.hex): Not enough words in the file for the requested range [0:2047].
+CASE 3: pass=0 rej=0 mal=2 bad=0 sum=ba4c83a0
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_4.hex): Not enough words in the file for the requested range [0:2047].
+CASE 4: pass=2 rej=0 mal=0 bad=0 sum=888d6394
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_5.hex): Not enough words in the file for the requested range [0:2047].
+CASE 5: pass=2 rej=0 mal=0 bad=0 sum=3ad8b345
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_6.hex): Not enough words in the file for the requested range [0:2047].
+CASE 6: pass=2 rej=0 mal=0 bad=0 sum=07d230d8
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_7.hex): Not enough words in the file for the requested range [0:2047].
+CASE 7: pass=0 rej=2 mal=0 bad=0 sum=9005e600
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_8.hex): Not enough words in the file for the requested range [0:2047].
+CASE 8: pass=2 rej=0 mal=0 bad=0 sum=8b532575
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_9.hex): Not enough words in the file for the requested range [0:2047].
+CASE 9: pass=0 rej=0 mal=2 bad=0 sum=58f993c0
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_10.hex): Not enough words in the file for the requested range [0:2047].
+CASE 10: pass=0 rej=2 mal=0 bad=0 sum=233294bf
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_11.hex): Not enough words in the file for the requested range [0:2047].
+CASE 11: pass=2 rej=0 mal=0 bad=0 sum=9226920d
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_12.hex): Not enough words in the file for the requested range [0:2047].
+CASE 12: pass=2 rej=0 mal=0 bad=0 sum=982f2962
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_13.hex): Not enough words in the file for the requested range [0:2047].
+CASE 13: pass=2 rej=0 mal=0 bad=0 sum=dbb8a6e9
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_14.hex): Not enough words in the file for the requested range [0:2047].
+CASE 14: pass=2 rej=0 mal=0 bad=0 sum=1de63fd0
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_15.hex): Not enough words in the file for the requested range [0:2047].
+CASE 15: pass=2 rej=0 mal=0 bad=0 sum=8ae13786
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_16.hex): Not enough words in the file for the requested range [0:2047].
+CASE 16: pass=0 rej=2 mal=0 bad=0 sum=0b4d442d
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_17.hex): Not enough words in the file for the requested range [0:2047].
+CASE 17: pass=2 rej=0 mal=0 bad=0 sum=e05633b6
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_18.hex): Not enough words in the file for the requested range [0:2047].
+CASE 18: pass=0 rej=2 mal=0 bad=0 sum=1a7a8a8c
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_19.hex): Not enough words in the file for the requested range [0:2047].
+CASE 19: pass=0 rej=0 mal=2 bad=0 sum=49c3876b
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_20.hex): Not enough words in the file for the requested range [0:2047].
+CASE 20: pass=0 rej=2 mal=0 bad=0 sum=157ff4a6
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_21.hex): Not enough words in the file for the requested range [0:2047].
+CASE 21: pass=0 rej=0 mal=2 bad=0 sum=5fa95184
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_22.hex): Not enough words in the file for the requested range [0:2047].
+CASE 22: pass=2 rej=0 mal=0 bad=0 sum=4d0346ba
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_23.hex): Not enough words in the file for the requested range [0:2047].
+CASE 23: pass=0 rej=2 mal=0 bad=0 sum=1a50feb3
+TB_FUZZ PASS: 24 cases, 0 errors
+sim/tb_fuzz.v:153: $finish called at 5520832800 (1ps)
+
+   0 mismatches
+== stateful lanes, 4 slots, 24 cases ==
+TB_FUZZ: 2 stateful lanes, 4 slots, 24 cases
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_0.hex): Not enough words in the file for the requested range [0:2047].
+CASE 0: pass=2 rej=0 mal=0 bad=0 sum=febbebe7
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_1.hex): Not enough words in the file for the requested range [0:2047].
+CASE 1: pass=0 rej=2 mal=0 bad=0 sum=052bf23a
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_2.hex): Not enough words in the file for the requested range [0:2047].
+CASE 2: pass=2 rej=0 mal=0 bad=0 sum=e7a47158
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_3.hex): Not enough words in the file for the requested range [0:2047].
+CASE 3: pass=0 rej=0 mal=2 bad=0 sum=ba4c83a0
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_4.hex): Not enough words in the file for the requested range [0:2047].
+CASE 4: pass=2 rej=0 mal=0 bad=0 sum=888d6394
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_5.hex): Not enough words in the file for the requested range [0:2047].
+CASE 5: pass=2 rej=0 mal=0 bad=0 sum=3ad8b345
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_6.hex): Not enough words in the file for the requested range [0:2047].
+CASE 6: pass=2 rej=0 mal=0 bad=0 sum=07d230d8
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_7.hex): Not enough words in the file for the requested range [0:2047].
+CASE 7: pass=0 rej=2 mal=0 bad=0 sum=9005e600
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_8.hex): Not enough words in the file for the requested range [0:2047].
+CASE 8: pass=2 rej=0 mal=0 bad=0 sum=8b532575
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_9.hex): Not enough words in the file for the requested range [0:2047].
+CASE 9: pass=0 rej=0 mal=2 bad=0 sum=58f993c0
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_10.hex): Not enough words in the file for the requested range [0:2047].
+CASE 10: pass=0 rej=2 mal=0 bad=0 sum=233294bf
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_11.hex): Not enough words in the file for the requested range [0:2047].
+CASE 11: pass=2 rej=0 mal=0 bad=0 sum=9226920d
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_12.hex): Not enough words in the file for the requested range [0:2047].
+CASE 12: pass=2 rej=0 mal=0 bad=0 sum=982f2962
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_13.hex): Not enough words in the file for the requested range [0:2047].
+CASE 13: pass=2 rej=0 mal=0 bad=0 sum=dbb8a6e9
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_14.hex): Not enough words in the file for the requested range [0:2047].
+CASE 14: pass=2 rej=0 mal=0 bad=0 sum=1de63fd0
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_15.hex): Not enough words in the file for the requested range [0:2047].
+CASE 15: pass=2 rej=0 mal=0 bad=0 sum=8ae13786
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_16.hex): Not enough words in the file for the requested range [0:2047].
+CASE 16: pass=0 rej=2 mal=0 bad=0 sum=0b4d442d
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_17.hex): Not enough words in the file for the requested range [0:2047].
+CASE 17: pass=2 rej=0 mal=0 bad=0 sum=e05633b6
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_18.hex): Not enough words in the file for the requested range [0:2047].
+CASE 18: pass=0 rej=2 mal=0 bad=0 sum=1a7a8a8c
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_19.hex): Not enough words in the file for the requested range [0:2047].
+CASE 19: pass=0 rej=0 mal=2 bad=0 sum=49c3876b
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_20.hex): Not enough words in the file for the requested range [0:2047].
+CASE 20: pass=0 rej=2 mal=0 bad=0 sum=157ff4a6
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_21.hex): Not enough words in the file for the requested range [0:2047].
+CASE 21: pass=0 rej=0 mal=2 bad=0 sum=5fa95184
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_22.hex): Not enough words in the file for the requested range [0:2047].
+CASE 22: pass=2 rej=0 mal=0 bad=0 sum=4d0346ba
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_23.hex): Not enough words in the file for the requested range [0:2047].
+CASE 23: pass=0 rej=2 mal=0 bad=0 sum=1a50feb3
+TB_FUZZ PASS: 24 cases, 0 errors
+sim/tb_fuzz.v:153: $finish called at 5164092000 (1ps)
+
+   0 mismatches
+== stateless lanes, 2 slots, 24 cases ==
+TB_FUZZ: 2 stateless lanes, 2 slots, 24 cases
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_0.hex): Not enough words in the file for the requested range [0:2047].
+CASE 0: pass=2 rej=0 mal=0 bad=0 sum=be508e67
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_1.hex): Not enough words in the file for the requested range [0:2047].
+CASE 1: pass=0 rej=2 mal=0 bad=0 sum=35275e43
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_2.hex): Not enough words in the file for the requested range [0:2047].
+CASE 2: pass=0 rej=2 mal=0 bad=0 sum=0d42114c
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_3.hex): Not enough words in the file for the requested range [0:2047].
+CASE 3: pass=0 rej=2 mal=0 bad=0 sum=1798515d
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_4.hex): Not enough words in the file for the requested range [0:2047].
+CASE 4: pass=0 rej=2 mal=0 bad=0 sum=ec2a6431
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_5.hex): Not enough words in the file for the requested range [0:2047].
+CASE 5: pass=0 rej=2 mal=0 bad=0 sum=b3fa2be1
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_6.hex): Not enough words in the file for the requested range [0:2047].
+CASE 6: pass=0 rej=2 mal=0 bad=0 sum=abaccae8
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_7.hex): Not enough words in the file for the requested range [0:2047].
+CASE 7: pass=0 rej=2 mal=0 bad=0 sum=cc4c4edc
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_8.hex): Not enough words in the file for the requested range [0:2047].
+CASE 8: pass=0 rej=2 mal=0 bad=0 sum=ee90bfa5
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_9.hex): Not enough words in the file for the requested range [0:2047].
+CASE 9: pass=0 rej=2 mal=0 bad=0 sum=73e6216a
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_10.hex): Not enough words in the file for the requested range [0:2047].
+CASE 10: pass=2 rej=0 mal=0 bad=0 sum=be508e67
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_11.hex): Not enough words in the file for the requested range [0:2047].
+CASE 11: pass=0 rej=2 mal=0 bad=0 sum=ab1a01b6
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_12.hex): Not enough words in the file for the requested range [0:2047].
+CASE 12: pass=0 rej=2 mal=0 bad=0 sum=620cc60a
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_13.hex): Not enough words in the file for the requested range [0:2047].
+CASE 13: pass=0 rej=2 mal=0 bad=0 sum=e9b2f3da
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_14.hex): Not enough words in the file for the requested range [0:2047].
+CASE 14: pass=2 rej=0 mal=0 bad=0 sum=be508e67
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_15.hex): Not enough words in the file for the requested range [0:2047].
+CASE 15: pass=0 rej=2 mal=0 bad=0 sum=ed32cffb
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_16.hex): Not enough words in the file for the requested range [0:2047].
+CASE 16: pass=0 rej=2 mal=0 bad=0 sum=b6b5e68b
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_17.hex): Not enough words in the file for the requested range [0:2047].
+CASE 17: pass=2 rej=0 mal=0 bad=0 sum=be508e67
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_18.hex): Not enough words in the file for the requested range [0:2047].
+CASE 18: pass=0 rej=2 mal=0 bad=0 sum=5a225bb1
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_19.hex): Not enough words in the file for the requested range [0:2047].
+CASE 19: pass=0 rej=2 mal=0 bad=0 sum=b8fa4b81
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_20.hex): Not enough words in the file for the requested range [0:2047].
+CASE 20: pass=0 rej=2 mal=0 bad=0 sum=0ca41e8a
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_21.hex): Not enough words in the file for the requested range [0:2047].
+CASE 21: pass=0 rej=2 mal=0 bad=0 sum=522333c8
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_22.hex): Not enough words in the file for the requested range [0:2047].
+CASE 22: pass=0 rej=2 mal=0 bad=0 sum=ee3187c0
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_23.hex): Not enough words in the file for the requested range [0:2047].
+CASE 23: pass=2 rej=0 mal=0 bad=0 sum=be508e67
+TB_FUZZ PASS: 24 cases, 0 errors
+sim/tb_fuzz.v:153: $finish called at 21972415200 (1ps)
+
+   0 mismatches
+== stateless lanes, 4 slots, 24 cases ==
+TB_FUZZ: 2 stateless lanes, 4 slots, 24 cases
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_0.hex): Not enough words in the file for the requested range [0:2047].
+CASE 0: pass=2 rej=0 mal=0 bad=0 sum=be508e67
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_1.hex): Not enough words in the file for the requested range [0:2047].
+CASE 1: pass=0 rej=2 mal=0 bad=0 sum=35275e43
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_2.hex): Not enough words in the file for the requested range [0:2047].
+CASE 2: pass=0 rej=2 mal=0 bad=0 sum=0d42114c
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_3.hex): Not enough words in the file for the requested range [0:2047].
+CASE 3: pass=0 rej=2 mal=0 bad=0 sum=1798515d
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_4.hex): Not enough words in the file for the requested range [0:2047].
+CASE 4: pass=0 rej=2 mal=0 bad=0 sum=ec2a6431
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_5.hex): Not enough words in the file for the requested range [0:2047].
+CASE 5: pass=0 rej=2 mal=0 bad=0 sum=b3fa2be1
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_6.hex): Not enough words in the file for the requested range [0:2047].
+CASE 6: pass=0 rej=2 mal=0 bad=0 sum=abaccae8
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_7.hex): Not enough words in the file for the requested range [0:2047].
+CASE 7: pass=0 rej=2 mal=0 bad=0 sum=cc4c4edc
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_8.hex): Not enough words in the file for the requested range [0:2047].
+CASE 8: pass=0 rej=2 mal=0 bad=0 sum=ee90bfa5
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_9.hex): Not enough words in the file for the requested range [0:2047].
+CASE 9: pass=0 rej=2 mal=0 bad=0 sum=73e6216a
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_10.hex): Not enough words in the file for the requested range [0:2047].
+CASE 10: pass=2 rej=0 mal=0 bad=0 sum=be508e67
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_11.hex): Not enough words in the file for the requested range [0:2047].
+CASE 11: pass=0 rej=2 mal=0 bad=0 sum=ab1a01b6
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_12.hex): Not enough words in the file for the requested range [0:2047].
+CASE 12: pass=0 rej=2 mal=0 bad=0 sum=620cc60a
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_13.hex): Not enough words in the file for the requested range [0:2047].
+CASE 13: pass=0 rej=2 mal=0 bad=0 sum=e9b2f3da
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_14.hex): Not enough words in the file for the requested range [0:2047].
+CASE 14: pass=2 rej=0 mal=0 bad=0 sum=be508e67
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_15.hex): Not enough words in the file for the requested range [0:2047].
+CASE 15: pass=0 rej=2 mal=0 bad=0 sum=ed32cffb
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_16.hex): Not enough words in the file for the requested range [0:2047].
+CASE 16: pass=0 rej=2 mal=0 bad=0 sum=b6b5e68b
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_17.hex): Not enough words in the file for the requested range [0:2047].
+CASE 17: pass=2 rej=0 mal=0 bad=0 sum=be508e67
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_18.hex): Not enough words in the file for the requested range [0:2047].
+CASE 18: pass=0 rej=2 mal=0 bad=0 sum=5a225bb1
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_19.hex): Not enough words in the file for the requested range [0:2047].
+CASE 19: pass=0 rej=2 mal=0 bad=0 sum=b8fa4b81
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_20.hex): Not enough words in the file for the requested range [0:2047].
+CASE 20: pass=0 rej=2 mal=0 bad=0 sum=0ca41e8a
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_21.hex): Not enough words in the file for the requested range [0:2047].
+CASE 21: pass=0 rej=2 mal=0 bad=0 sum=522333c8
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_22.hex): Not enough words in the file for the requested range [0:2047].
+CASE 22: pass=0 rej=2 mal=0 bad=0 sum=ee3187c0
+WARNING: sim/tb_fuzz.v:145: $readmemh(build/fuzz_rec_23.hex): Not enough words in the file for the requested range [0:2047].
+CASE 23: pass=2 rej=0 mal=0 bad=0 sum=be508e67
+TB_FUZZ PASS: 24 cases, 0 errors
+sim/tb_fuzz.v:153: $finish called at 19277541600 (1ps)
+
+   0 mismatches
+FUZZ PASS: every case matched the model

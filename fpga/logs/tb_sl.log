@@ -1,4 +1,4 @@
-WARNING: sim/tb_sl.v:176: $readmemh(records/sl_record.hex): Not enough words in the file for the requested range [0:2047].
+WARNING: sim/tb_sl.v:178: $readmemh(records/sl_record.hex): Not enough words in the file for the requested range [0:2047].
 TB_SL: 4 stateless lanes, the built-in record
 [283212000]   ok ROM round 1: accepted
 [566191000]   ok ROM round 2: accepted
@@ -36,4 +36,4 @@ TB_SL: 4 stateless lanes, the built-in record
 [13198678000]   ok round published before the change
 [13481662000]   ok ROM: accepted again
 TB_SL PASS: 29 checks, 0 errors
-sim/tb_sl.v:263: $finish called at 13481661600 (1ps)
+sim/tb_sl.v:265: $finish called at 13481661600 (1ps)

@@ -1,5 +1,5 @@
-// sf_lane.v -- verifies one stateful SHRINCS signature at a time with two
-// interleaved SHA-256 slots.
+// sf_lane.v -- verifies one stateful SHRINCS signature at a time with
+// NSLOT interleaved SHA-256 slots (two by default).
 //
 // A record is streamed in as 32-bit words (first byte of each field in the
 // top byte of its first word), then the lane runs the whole verification
@@ -27,26 +27,38 @@
 // message digest (4), the grinding hash (1), the chain steps (240 for a
 // valid signature), the leaf (9), one per path level.  Everything but the
 // chain steps has to be in order, and the 32 chains are independent of
-// one another, so they are handed to two slots: slot 0, which also runs
-// everything that has to be in order, and slot 1, which only ever hashes
-// chains.  The next chain is taken by whichever slot is free, so the work
-// cannot finish more than one chain apart.
+// one another, so they are handed to the slots: slot 0, which also runs
+// everything that has to be in order, and slots 1..NSLOT-1, which only
+// ever hash chains.  The next chain is taken by whichever slot is free,
+// so the work cannot finish more than one chain apart.  With NSLOT slots
+// a verification approaches (16 + 240/NSLOT) compressions of lane time at
+// leaf depth 1, against 256 hashes in all: the chains are the bulk of the
+// work and every slot past the first only speeds those up.
 //
 // The slots never read the record memory mid-hash: a chain's first step
 // reads its 16 bytes into the slot's buffer before that hash starts, and
 // every later step hashes the previous result, so the memory's single
 // read port is only asked for words while a buffer is being filled, by
-// one slot at a time.  A finished chain's tip is written back over its
-// signature value, four words at a time by whichever slot finished it,
-// before the leaf hash reads the tips.  The lane verifies a signature in
-// the same number of compressions as before; it just spends about half
-// the clocks, because the chains are the bulk of the work.
+// one slot at a time (the lowest-numbered one asking first).  A finished
+// chain's tip is written back over its signature value, four words at a
+// time by whichever slot finished it, again one at a time, before the
+// leaf hash reads the tips.  The lane verifies a signature in the same
+// number of compressions as before; it just spreads them over NSLOT
+// cores.
+//
+// At NSLOT = 2 this module is the two-slot lane that was measured at
+// 5.5 million verifications a second on 264 lanes; the slot count is a
+// parameter, so the same design covers one core a lane (NSLOT = 1, the
+// one-slot lane of the first bring-up) and the wider pools of the
+// upper-bound runs.  The record memory, the records, the lane group and
+// the verdicts are unchanged by NSLOT.
 //
 // Verdict codes: 1 = valid, 0 = not valid, 2 = record malformed (length
 // does not match the leaf height, leaf height 255, or longer than this
 // build's memory).
 module sf_lane #(
-    parameter AW = 11                  // record memory holds 2**AW words
+    parameter AW = 11,                  // record memory holds 2**AW words
+    parameter NSLOT = 2                 // SHA-256 slots, 1 and up
 ) (
     input  wire        clk,
     input  wire        rst,
@@ -79,7 +91,7 @@ module sf_lane #(
     localparam [3:0] S_LOAD = 4'd0, S_CHECK = 4'd1, S_HASH = 4'd2, S_SUM = 4'd3,
                      S_POOL = 4'd4, S_PATH = 4'd5, S_CMP = 4'd6, S_OUT = 4'd7;
 
-    // Which hash slot 0 is doing. Slot 1 only ever does chain steps.
+    // Which hash slot 0 is doing. The other slots only ever do chain steps.
     localparam [2:0] K_MID = 3'd0,     // per-key midstate: one raw block
                      K_D1  = 3'd1,     // message digest, inner hash (2 blocks)
                      K_D2  = 3'd2,     // message digest, outer hash (2 blocks)
@@ -117,32 +129,56 @@ module sf_lane #(
     reg [255:0]  dig;                  // last hash result; rotates a word at a time
 
     // The chain pool. next_chain is the first chain not yet handed out.
-    reg [1:0]    t_st   [0:1];
-    reg [2:0]    t_cnt  [0:1];         // word of the fetch or the drain
-    reg [5:0]    t_ci   [0:1];         // the chain this slot is running
-    reg [3:0]    t_cj   [0:1];         // position of the current step
-    reg          t_src  [0:1];         // this step hashes the fetched value
-    reg [255:0]  t_dig  [0:1];
-    reg [15:0]   t_carry[0:1];
-    reg [127:0]  t_buf  [0:1];         // the fetched 16 bytes
-    reg [AW-1:0] t_wp   [0:1];         // where they came from and the tip goes
+    reg [1:0]    t_st   [0:NSLOT-1];
+    reg [2:0]    t_cnt  [0:NSLOT-1];   // word of the fetch or the drain
+    reg [5:0]    t_ci   [0:NSLOT-1];   // the chain this slot is running
+    reg [3:0]    t_cj   [0:NSLOT-1];   // position of the current step
+    reg          t_src  [0:NSLOT-1];   // this step hashes the fetched value
+    reg [255:0]  t_dig  [0:NSLOT-1];
+    reg [15:0]   t_carry[0:NSLOT-1];
+    reg [127:0]  t_buf  [0:NSLOT-1];   // the fetched 16 bytes
+    reg [AW-1:0] t_wp   [0:NSLOT-1];   // where they came from and the tip goes
     reg [5:0]    next_chain;
 
-    // The two hash slots, seen from the sequencing.
-    wire         slot_start [0:1];
-    wire [31:0]  slot_w     [0:1];
-    wire         slot_idle  [0:1];
-    wire         slot_feed  [0:1];
-    wire [3:0]   slot_fidx  [0:1];
-    wire         slot_fin   [0:1];
-    wire [255:0] slot_sum   [0:1];
-    wire         t_udig     [0:1];     // this slot's word comes from its result
-    wire [31:0]  t_srcw     [0:1];
+    // The hash slots, seen from the sequencing.
+    wire         slot_start [0:NSLOT-1];
+    wire [31:0]  slot_w     [0:NSLOT-1];
+    wire         slot_idle  [0:NSLOT-1];
+    wire         slot_feed  [0:NSLOT-1];
+    wire [3:0]   slot_fidx  [0:NSLOT-1];
+    wire         slot_fin   [0:NSLOT-1];
+    wire [255:0] slot_sum   [0:NSLOT-1];
+    wire         t_udig     [0:NSLOT-1]; // this slot's word comes from its result
+    wire [31:0]  t_srcw     [0:NSLOT-1];
 
     wire [31:0]  q;                    // record memory: always the word at rp
     wire         pool_run  = (state == S_POOL);
-    wire         pool_done = (next_chain == 6'd32)
-                             && (t_st[0] == T_IDLE) && (t_st[1] == T_IDLE);
+
+    // ---- which slot the memory serves, and which gets the next chain -----
+    // One slot at a time fills a buffer and one at a time drains a tip;
+    // both are the lowest-numbered slot asking, which for two slots is
+    // exactly the arbitration the first two-slot design used.
+    integer ai;
+    reg        fsv, dsv;               // a fetcher / a drainer is asking
+    integer    fs, ds;                 // the one the memory serves
+    reg        pool_idle;              // every slot is idle
+    reg        any_idle;               // some slot is idle
+    integer    islot;                  // the lowest-numbered one
+
+    always @* begin
+        fsv = 1'b0; fs = 0;
+        dsv = 1'b0; ds = 0;
+        pool_idle = 1'b1;
+        any_idle = 1'b0; islot = 0;
+        for (ai = 0; ai < NSLOT; ai = ai + 1) begin
+            if (!fsv && (t_st[ai] == T_FETCH)) begin fsv = 1'b1; fs = ai; end
+            if (!dsv && (t_st[ai] == T_DRAIN)) begin dsv = 1'b1; ds = ai; end
+            if (t_st[ai] != T_IDLE) pool_idle = 1'b0;
+            if (!any_idle && (t_st[ai] == T_IDLE)) begin any_idle = 1'b1; islot = ai; end
+        end
+    end
+
+    wire pool_done = (next_chain == 6'd32) && pool_idle;
 
     // ---- chaining value for slot 0's serial block in progress ----------------
     wire plain   = (kind == K_MID) || (kind == K_D1) || (kind == K_D2);
@@ -266,10 +302,10 @@ module sf_lane #(
                         (gmode == G_16) ? w_g16 :
                         (gmode == G_8)  ? w_g8  : src;
 
-    // ---- the two slots ----------------------------------------------------------
+    // ---- the hash slots ----------------------------------------------------------
     genvar t;
     generate
-        for (t = 0; t < 2; t = t + 1) begin : thr
+        for (t = 0; t < NSLOT; t = t + 1) begin : thr
             localparam SLOT = t;
 
             // The word this slot is given while it runs chains: one chain
@@ -351,21 +387,23 @@ module sf_lane #(
                            || (state == S_CMP);
     wire [AW-1:0] rp_nxt = rp_ld ? rp_val : (rp_inc ? rp + {{(AW-1){1'b0}}, 1'b1} : rp);
 
-    // ---- one slot at a time fills its buffer; one at a time drains a tip ------
-    wire f0 = (t_st[0] == T_FETCH), f1 = (t_st[1] == T_FETCH);
-    wire d0 = (t_st[0] == T_DRAIN), d1 = (t_st[1] == T_DRAIN);
-    wire g0 = f0,                    g1 = f1 && !f0;
-    wire e0 = d0,                    e1 = d1 && !d0;
-
-    wire [AW-1:0] ram_raddr = pool_run ? (g0 ? t_wp[0] + {{(AW-3){1'b0}}, t_cnt[0]} :
-                                             (g1 ? t_wp[1] + {{(AW-3){1'b0}}, t_cnt[1]} : rp))
-                                       : rp_nxt;
-    wire          ram_we    = (s_take && !full) || e0 || e1;
-    wire [AW-1:0] ram_waddr = loading ? nwords[AW-1:0] :
-                              e0 ? (t_wp[0] + {{(AW-3){1'b0}}, t_cnt[0]}) :
-                              e1 ? (t_wp[1] + {{(AW-3){1'b0}}, t_cnt[1]}) : A_R;
-    wire [31:0]   ram_wdata = loading ? s_data :
-                              e0 ? t_dig[0][255:224] : t_dig[1][255:224];
+    // The one read port: the fetching slot's words, else the read pointer.
+    // The one write port: the incoming record, else the draining slot's tip.
+    reg [AW-1:0] ram_raddr;
+    reg [AW-1:0] ram_waddr;
+    reg [31:0]   ram_wdata;
+    reg          ram_we;
+    always @* begin
+        if (pool_run) begin
+            ram_raddr = fsv ? (t_wp[fs] + {{(AW-3){1'b0}}, t_cnt[fs]}) : rp;
+        end else begin
+            ram_raddr = rp_nxt;
+        end
+        ram_we    = (s_take && !full) || dsv;
+        ram_waddr = loading ? nwords[AW-1:0]
+                  : dsv ? (t_wp[ds] + {{(AW-3){1'b0}}, t_cnt[ds]}) : A_R;
+        ram_wdata = loading ? s_data : t_dig[ds][255:224];
+    end
 
     sf_ram #(.AW(AW)) u_ram (
         .clk(clk), .we(ram_we), .waddr(ram_waddr), .wdata(ram_wdata),
@@ -396,22 +434,20 @@ module sf_lane #(
             end
         end
 
-        // The two slots: fill a buffer, run a chain, write the tip back.
-        for (ti = 0; ti < 2; ti = ti + 1) begin
+        // The slots: fill a buffer, run a chain, write the tip back.
+        for (ti = 0; ti < NSLOT; ti = ti + 1) begin
             if (rst) begin
                 t_st[ti] <= T_IDLE;
             end else begin
                 case (t_st[ti])
-                    T_FETCH: if (g0 || g1) begin
-                        if ((ti == 0) ? g0 : g1) begin
-                            if (t_cnt[ti] == 3'd4) begin
+                    T_FETCH: if (fsv && (fs == ti)) begin
+                        if (t_cnt[ti] == 3'd4) begin
+                            t_buf[ti] <= {q, t_buf[ti][127:32]};
+                            t_st[ti]  <= T_RUN;
+                        end else begin
+                            if (t_cnt[ti] != 3'd0)
                                 t_buf[ti] <= {q, t_buf[ti][127:32]};
-                                t_st[ti]  <= T_RUN;
-                            end else begin
-                                if (t_cnt[ti] != 3'd0)
-                                    t_buf[ti] <= {q, t_buf[ti][127:32]};
-                                t_cnt[ti] <= t_cnt[ti] + 3'd1;
-                            end
+                            t_cnt[ti] <= t_cnt[ti] + 3'd1;
                         end
                     end
                     T_RUN: begin
@@ -430,7 +466,7 @@ module sf_lane #(
                                 t_dig[ti] <= {t_dig[ti][223:0], t_dig[ti][255:224]};
                         end
                     end
-                    T_DRAIN: if ((ti == 0) ? e0 : e1) begin
+                    T_DRAIN: if (dsv && (ds == ti)) begin
                         t_dig[ti] <= {t_dig[ti][223:0], t_dig[ti][255:224]};
                         t_cnt[ti] <= t_cnt[ti] + 3'd1;
                         if (t_cnt[ti] == 3'd3) t_st[ti] <= T_IDLE;
@@ -512,7 +548,7 @@ module sf_lane #(
                     end
                 end
 
-                // The chains, in the two slots. The next chain goes to
+                // The chains, in the slots. The next chain goes to
                 // whichever slot is free; a chain already at its top is
                 // left where it stands.
                 S_POOL: begin
@@ -523,22 +559,14 @@ module sf_lane #(
                     end else if (next_chain != 6'd32) begin
                         if (next_p == CHAIN_TOP) begin
                             next_chain <= next_chain + 6'd1;
-                        end else if (t_st[0] == T_IDLE) begin
-                            t_ci[0]    <= next_chain;
-                            t_cj[0]    <= next_p;
-                            t_src[0]   <= 1'b1;
-                            t_wp[0]    <= pool_chain_addr;
-                            t_cnt[0]   <= 3'd0;
-                            t_st[0]    <= T_FETCH;
-                            next_chain <= next_chain + 6'd1;
-                        end else if (t_st[1] == T_IDLE) begin
-                            t_ci[1]    <= next_chain;
-                            t_cj[1]    <= next_p;
-                            t_src[1]   <= 1'b1;
-                            t_wp[1]    <= pool_chain_addr;
-                            t_cnt[1]   <= 3'd0;
-                            t_st[1]    <= T_FETCH;
-                            next_chain <= next_chain + 6'd1;
+                        end else if (any_idle) begin
+                            t_ci[islot]    <= next_chain;
+                            t_cj[islot]    <= next_p;
+                            t_src[islot]   <= 1'b1;
+                            t_wp[islot]    <= pool_chain_addr;
+                            t_cnt[islot]   <= 3'd0;
+                            t_st[islot]    <= T_FETCH;
+                            next_chain     <= next_chain + 6'd1;
                         end
                     end
                 end

@@ -13,10 +13,11 @@
 module tb_rate #(
     parameter integer LANES = 264,
     parameter integer STATELESS = 0,
+    parameter integer NSLOT = 2,             // SHA-256 slots in each lane
     parameter integer LAST = 159,              // words in the record, minus one
     parameter integer ROUNDS = 40,
     parameter integer COMP = 256,              // compressions incl. the midstate
-    parameter integer HALF_COMP = (COMP + 1) / 2, // per interleaved slot, rounded up
+    parameter integer PART_COMP = (COMP + NSLOT - 1) / NSLOT, // per slot, rounded up
     parameter [31:0] ROM_CRC = 32'h0,
     parameter [31:0] REC_CRC = 32'h0,
     parameter integer IDLE = 25000,            // clocks for an in-flight round
@@ -42,7 +43,7 @@ module tb_rate #(
     wire [7:0] gen;
     wire [31:0] n_pass, n_rej, n_mal, n_bad, sum;
 
-    lane_group #(.LANES(LANES), .STATELESS(STATELESS)) u_grp (
+    lane_group #(.LANES(LANES), .STATELESS(STATELESS), .NSLOT(NSLOT)) u_grp (
         .clk(clk), .rst(rst), .run_en(run_en),
         .ld_hold(ld_hold), .ld_we(ld_we), .ld_addr(ld_addr), .ld_data(ld_data),
         .ld_commit(ld_commit), .ld_rom(ld_rom), .ld_last(ld_last), .ld_expect(ld_expect),
@@ -184,24 +185,24 @@ module tb_rate #(
         // check this against the real thing).
         cpc = cpr + 64'(EXTRA);
         rate = NAT * (CLK_HZ / (cpc * 1.0));
-        $display("RATE: %0d lanes of the %0s kind at %0d Hz",
-                 LANES, (STATELESS != 0) ? "stateless" : "stateful", CLK_HZ);
+        $display("RATE: %0d %0s lanes with %0d SHA-256 slots each at %0d Hz",
+                 LANES, (STATELESS != 0) ? "stateless" : "stateful", NSLOT, CLK_HZ);
         $display("RATE: %0d clocks per round, %0d clocks per verification per lane",
                  cpr, cpr);
         if (CLAIM > LANES)
             $display("RATE: %0d lanes, one tally clock more each: %0d clocks per round",
                      CLAIM, cpc);
         $display("RATE: %0d compressions per verification, so at least %0d clocks each",
-                 COMP, 66 * HALF_COMP);
+                 COMP, 66 * PART_COMP);
         if (CLAIM > LANES)
             $display("RATE: %0d verifications over %0d rounds at %0d lanes: %.0f per second at %0d lanes",
                      ROUNDS * LANES, ROUNDS, LANES, rate, CLAIM);
         else
             $display("RATE: %0d verifications over %0d rounds: %.0f per second",
                      ROUNDS * LANES, ROUNDS, rate);
-        // Two interleaved slots: a lane cannot be faster than its
-        // compressions, half of them per slot.
-        if (cpr < 66 * HALF_COMP) begin
+        // NSLOT interleaved slots: a lane cannot be faster than its
+        // compressions, a ceil of them per slot.
+        if (cpr < 66 * PART_COMP) begin
             errors = errors + 1;
             $display("RATE: FAIL: a lane cannot be faster than its compressions");
         end

@@ -8,7 +8,9 @@
 // always samples settled values; the counters are read on the rising edge.
 `timescale 1ns/1ps
 
-module tb_sf;
+module tb_sf #(
+    parameter integer NSLOT = 2           // SHA-256 slots in each lane
+);
     `include "tb_consts_sf.vh"
 
     localparam LANES = 4;
@@ -29,7 +31,7 @@ module tb_sf;
     wire [7:0] gen;
     wire [31:0] n_pass, n_rej, n_mal, n_bad, sum;
 
-    lane_group #(.LANES(LANES), .STATELESS(0)) u_grp (
+    lane_group #(.LANES(LANES), .STATELESS(0), .NSLOT(NSLOT)) u_grp (
         .clk(clk), .rst(rst), .run_en(run_en),
         .ld_hold(ld_hold), .ld_we(ld_we), .ld_addr(ld_addr), .ld_data(ld_data),
         .ld_commit(ld_commit), .ld_rom(ld_rom), .ld_last(ld_last), .ld_expect(ld_expect),
